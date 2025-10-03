@@ -1,0 +1,78 @@
+/* app.css — colorful, fullscreen, responsive UI */
+:root{
+  --bg: linear-gradient(180deg,#f0f8ff,#fff);
+  --card:#ffffff;
+  --accent:#7c3aed;
+  --accent2:#06b6d4;
+  --muted:#6b7280;
+  --glass: rgba(255,255,255,0.8);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto; background:var(--bg); color:#0f172a}
+a{color:inherit;text-decoration:none}
+.page.full{min-height:100vh;display:flex;flex-direction:column}
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:linear-gradient(90deg,#7c3aed22,#06b6d422);box-shadow:0 8px 24px rgba(20,20,40,0.06)}
+.topnav .brand a{font-weight:800;color:var(--accent);font-size:20px}
+.navlinks{display:flex;gap:12px}
+.navlinks a{padding:6px 10px;border-radius:6px;color:var(--accent2)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn{padding:8px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:white;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#5b21b6);color:white;border:none}
+.btn.subtle{background:transparent;border:1px solid rgba(255,255,255,0.1)}
+.center-card{margin:40px auto;padding:18px;background:var(--card);border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,0.06);max-width:900px}
+.center-card.wide{max-width:1100px}
+.form{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.form input,.form select{padding:10px;border-radius:8px;border:1px solid #e6eef6}
+.form-row{display:flex;gap:10px;align-items:center}
+.layout{display:flex;gap:18px;padding:18px;align-items:flex-start}
+.panel{background:var(--card);padding:14px;border-radius:12px;flex:1;box-shadow:0 8px 20px rgba(10,20,40,0.04)}
+aside.panel{flex:0 0 320px;position:sticky;top:20px;height:fit-content}
+.muted{color:var(--muted);font-size:13px}
+.muted-strong{color:#0b1220;font-weight:600}
+.list{display:flex;flex-direction:column;gap:8px}
+.list-row{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;border:1px solid #f1f5f9;background:linear-gradient(180deg,#fff,#fbfdff)}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:#eef2ff;padding:6px 10px;border-radius:999px;color:#3730a3;font-weight:600}
+
+.calendar{padding:8px}
+.cal-header{display:flex;justify-content:space-between;align-items:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal-day{padding:10px;border-radius:8px;border:1px solid #f1f5f9;cursor:pointer;display:flex;align-items:center;justify-content:center;background:white}
+.cal-day.active{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white}
+.cal-day.today{box-shadow:0 0 0 3px rgba(6,182,212,0.08)}
+.cal-num{font-weight:700}
+
+.stack{display:flex;flex-direction:column;gap:10px}
+.card-sm{background:linear-gradient(180deg,#ffffff,#ffffff);padding:10px;border-radius:8px;border:1px solid #eef2f7}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.small{padding:6px 8px;font-size:13px}
+.btn.small{padding:6px 8px;border-radius:6px}
+
+.center-card .row{margin-top:12px}
+
+.mentorship{display:flex;gap:12px}
+.partners{flex:0 0 260px}
+.chat{flex:1;display:flex;flex-direction:column;gap:10px}
+.list-row.clickable{cursor:pointer}
+.list-row.selected{background:#f8fbff}
+.chat-head{font-weight:700}
+.chat-body{min-height:240px;padding:10px;border-radius:8px;border:1px solid #eef2f7;overflow:auto;background:#fbfdff}
+.bubble{display:inline-block;padding:8px 12px;border-radius:12px;margin:6px 0;max-width:70%;}
+.bubble.me{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;margin-left:auto}
+.bubble.them{background:#f1f5f9;color:#0b1220}
+.chat-input{display:flex;gap:8px}
+.chat-input input{flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef6}
+
+/* table */
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:8px;border-bottom:1px solid #f1f5f9}
+
+/* responsive */
+@media (max-width:900px){
+  .layout{flex-direction:column;padding:12px}
+  aside.panel{width:100%;flex:unset;position:static}
+  .calendar .cal-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:520px){
+  .cal-grid{grid-template-columns:repeat(3,1fr)}
+}
